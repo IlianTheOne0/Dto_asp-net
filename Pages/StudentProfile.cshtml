@@ -1,0 +1,104 @@
+﻿@page
+@model Dto_asp_net.Pages.StudentProfileModel
+@{
+    ViewData["Title"] = "Student Profile";
+
+    @* Initialize variables*@
+    string budgetStatus = "";
+    string scholarshipStatus = "";
+    string graduatingStatus = "";
+}
+
+@* Student profile page using DTO *@
+
+<div class="text-center">
+    <h1 class="display-4">@ViewData["Title"]</h1>
+</div>
+
+@{
+    @* C# code block for processing boolean values *@
+    if (Model.StudentInfo != null)
+    {
+        if (Model.StudentInfo.IsBudgetStudent) { budgetStatus = "Budget form of study"; }
+        else { budgetStatus = "Contract form of study"; }
+
+        if (Model.StudentInfo.HasScholarship) { scholarshipStatus = "Receives scholarship"; }
+        else if (!Model.StudentInfo.HasScholarship && Model.StudentInfo.IsBudgetStudent) { scholarshipStatus = "Does not receive scholarship"; }
+        else { scholarshipStatus = "Scholarship not provided"; }
+
+        if (Model.StudentInfo.IsGraduatingStudent) { graduatingStatus = "Graduate"; }
+        else { graduatingStatus = "Student"; }
+    }
+}
+
+@if (Model.StudentInfo != null)
+{
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Student Information</h3>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">Student ID:</dt>
+                        <dd class="col-sm-8">@Model.StudentInfo.StudentId.ToString()</dd>
+
+                        <dt class="col-sm-4">Full Name:</dt>
+                        <dd class="col-sm-8">@Model.StudentInfo.FullName</dd>
+
+                        <dt class="col-sm-4">Date of Birth:</dt>
+                        <dd class="col-sm-8">@(Model.StudentInfo.BirthDate.ToString("dd.MM.yyyy"))</dd>
+
+                        <dt class="col-sm-4">Enrollment Date:</dt>
+                        <dd class="col-sm-8">@(Model.StudentInfo.EnrollmentDateTime.ToString("dd.MM.yyyy HH:mm"))</dd>
+
+                        <dt class="col-sm-4">Course Year:</dt>
+                        <dd class="col-sm-8">@Model.StudentInfo.Course year</dd>
+
+                        <dt class="col-sm-4">GPA:</dt>
+                        <dd class="col-sm-8">@(Model.StudentInfo.GPA.ToString("0.00"))</dd>
+
+                        <dt class="col-sm-4">Faculty:</dt>
+                        <dd class="col-sm-8">@Model.StudentInfo.Faculty</dd>
+
+                        @* Using ternary operator for boolean values *@
+                        <dt class="col-sm-4">Study Form:</dt>
+                        <dd class="col-sm-8">@(Model.StudentInfo.IsBudgetStudent ? "Budget" : "Contract")</dd>
+
+                        <dt class="col-sm-4">Scholarship:</dt>
+                        <dd class="col-sm-8">@(Model.StudentInfo.HasScholarship ? "Yes" : "No")</dd>
+
+                        <dt class="col-sm-4">Status:</dt>
+                        <dd class="col-sm-8">@(Model.StudentInfo.IsGraduatingStudent ? "Graduate" : "Student")</dd>
+                    </dl>
+                </div>
+            </div>
+
+            @* Additional section using if/else if/else *@
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h4>Detailed Information</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <strong>Study Form:</strong> @budgetStatus
+                    </div>
+                    <div class="alert alert-warning">
+                        <strong>Scholarship:</strong> @scholarshipStatus
+                    </div>
+                    <div class="alert alert-success">
+                        <strong>Student Status:</strong> @graduatingStatus
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        <h4>Error!</h4>
+        <p>Student information not found.</p>
+    </div>
+}
